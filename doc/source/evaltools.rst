@@ -80,3 +80,19 @@ evaltools\.fairmode module
     :members:
     :undoc-members:
     :show-inheritance:
+
+evaltools\.cen module
+-------------------------------
+
+.. automodule:: evaltools.cen
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+evaltools\.measurement_type_fixed_indicative module
+----------------------------------------------------------
+
+.. automodule:: evaltools.measurement_type_fixed_indicative
+    :members:
+    :undoc-members:
+    :show-inheritance:

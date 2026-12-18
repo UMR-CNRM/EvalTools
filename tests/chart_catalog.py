@@ -11,6 +11,7 @@ from datetime import date, timedelta
 import matplotlib.pyplot as plt
 
 import evaltools as evt
+import evaltools.cen   # noqa: F401  (cen_* -> fairmode avec definition='cen')
 
 plt.style.use("ggplot")
 plt.rcParams["figure.autolayout"] = True
@@ -374,29 +375,135 @@ evt.plotting.plot_data_box(
     output_file="../doc/source/charts/data_box",
 )
 
-print("target")
+print("fairmode target")
 with plt.rc_context({'figure.figsize': (11, 5)}):
     evt.fairmode.plot_target_diagram(
         objs['ENS'],
         file_formats=['png'],
-        output_file="../doc/source/charts/target",
+        output_file="../doc/source/charts/fairmode_target_plot",
     )
 
-print("forecast target")
-evt.fairmode.plot_forecast_target_diagram(
-    objs['ENS'],
-    file_formats=['png'],
-    output_file="../doc/source/charts/forecast_target",
-)
+print("fairmode scatter")
+with plt.rc_context({'figure.figsize': (11, 5)}):
+    evt.fairmode.plot_scatter_diagram(
+        objs['ENS'],
+        file_formats=['png'],
+        output_file="../doc/source/charts/fairmode_yearly_scatter_plot",
+    )
 
-print("summary")
+print("fairmode summary")
 with plt.style.context('default'):
     evt.fairmode.plot_fairmode_summary(
         objs['ENS'],
         availability_ratio=0.75,
         forecast_day=0,
-        output_file="../doc/source/charts/summary",
+        output_file="../doc/source/charts/fairmode_summary_report",
         file_formats=['png'],
+    )
+
+print("fairmode taylor")
+with plt.style.context('default'):
+    evt.fairmode.plot_taylor_diagram(
+        objs['ENS'],
+        file_formats=['png'],
+        output_file="../doc/source/charts/fairmode_taylor_plot",
+    )
+
+print("fairmode radar")
+with plt.style.context('default'):
+    evt.fairmode.plot_radar_diagram(
+        objs['ENS'],
+        file_formats=['png'],
+        output_file="../doc/source/charts/fairmode_radar_plot",
+    )
+
+print("fairmode bars")
+with plt.style.context('default'):
+    evt.fairmode.plot_bars_diagram(
+        objs['ENS'],
+        file_formats=['png'],
+        output_file="../doc/source/charts/fairmode_bars_plot",
+    )
+
+print("fairmode dyneval")
+with plt.style.context('default'):
+    evt.fairmode.plot_dynamic_evaluation(
+        objs['ENS'],
+        file_formats=['png'],
+        output_file="../doc/source/charts/fairmode_dyneval_plot",
+    )
+
+print("fairmode station timeseries")
+with plt.style.context('default'):
+    evt.fairmode.plot_station_timeseries(
+        objs['ENS'],
+        station=list(objs['ENS'].stations.index)[0],
+        file_formats=['png'],
+        output_file="../doc/source/charts/fairmode_station_timeseries",
+    )
+
+
+print("CEN target")
+with plt.rc_context({'figure.figsize': (11, 5)}):
+    evt.cen.cen_target(
+        objs['ENS'],
+        file_formats=['png'],
+        output_file="../doc/source/charts/cen_target_plot",
+    )
+
+print("CEN scatter")
+with plt.rc_context({'figure.figsize': (11, 5)}):
+    evt.cen.cen_scatter(
+        objs['ENS'],
+        file_formats=['png'],
+        output_file="../doc/source/charts/cen_yearly_scatter_plot",
+    )
+
+print("CEN summary")
+with plt.style.context('default'):
+    evt.cen.cen_report(
+        objs['ENS'],
+        availability_ratio=0.75,
+        forecast_day=0,
+        output_file="../doc/source/charts/cen_summary_report",
+        file_formats=['png'],
+    )
+
+print("CEN taylor")
+with plt.style.context('default'):
+    evt.cen.cen_taylor(
+        objs['ENS'], file_formats=['png'],
+        output_file="../doc/source/charts/cen_taylor_plot",
+    )
+
+print("CEN radar")
+with plt.style.context('default'):
+    evt.cen.cen_radar(
+        objs['ENS'], file_formats=['png'],
+        output_file="../doc/source/charts/cen_radar_plot",
+    )
+
+print("CEN bars")
+with plt.style.context('default'):
+    evt.cen.cen_bars(
+        objs['ENS'], file_formats=['png'],
+        output_file="../doc/source/charts/cen_bars_plot",
+    )
+
+print("CEN dyneval")
+with plt.style.context('default'):
+    evt.cen.cen_dynamic_evaluation(
+        objs['ENS'], file_formats=['png'],
+        output_file="../doc/source/charts/cen_dyneval_plot",
+    )
+
+print("CEN station timeseries")
+with plt.style.context('default'):
+    evt.cen.cen_timeseries(
+        objs['ENS'],
+        station=list(objs['ENS'].stations.index)[0],
+        file_formats=['png'],
+        output_file="../doc/source/charts/cen_station_timeseries",
     )
 
 print("tables.median_station_scores")
@@ -560,31 +667,8 @@ evt.plotting.plot_bar_scores_conc(
     annotation=None,
 )
 
-print("yearly_fairmode_summary")
-with plt.style.context('default'):
-    evt.fairmode.plot_yearly_fairmode_summary(
-        objs['ENS'],
-        output_file="../doc/source/charts/yearly_fairmode_summary",
-    )
-
-print("scatter_diagram")
-with plt.rc_context({'figure.figsize': (11, 5)}):
-    evt.fairmode.plot_scatter_diagram(
-        objs['ENS'],
-        output_file="../doc/source/charts/scatter_diagram",
-    )
-
 print("dynamic_indicator")
 evt.plotting.plot_dynamic_indicator_day_night(
     obj,
     output_file="../doc/source/charts/dynamic_indicator_day_night",
-)
-
-print("forecast_summary")
-evt.fairmode.plot_fairmode_forecast_summary(
-    objs['ENS'],
-    availability_ratio=0.75,
-    forecast_day=0,
-    output_file="../doc/source/charts/forecast_summary",
-    file_formats=['png'],
 )

@@ -24,7 +24,8 @@ extensions = [
 
 setup(
     name='evaltools',
-    packages=find_packages(),
+    packages=find_packages(exclude=['fmm_assess.tests']),
+    package_data={'fmm_assess': ['data/*.csv']},
     # install_requires=requires,
     # scripts=[],  # command line tools
     version=_get_version(),

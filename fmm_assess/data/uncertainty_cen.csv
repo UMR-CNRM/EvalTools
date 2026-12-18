@@ -1,0 +1,41 @@
+term;pollutant;time;type;rv_unit;rv;u_rv;a;b;status
+short;no2;hourly;fixed;ug/m3;200;0.15;0.23;3.2;normative
+short;o3;max daily 8hr mean;fixed;ug/m3;120;0.15;0.3;2.2;normative
+short;pm10;daily;fixed;ug/m3;45;0.25;0.35;2.2;normative
+short;pm2.5;daily;fixed;ug/m3;25;0.25;0.6;2.5;normative
+short;no2;hourly;indicative;ug/m3;200;0.25;0.23;1.92;normative
+short;o3;max daily 8hr mean;indicative;ug/m3;120;0.25;0.3;1.32;normative
+short;pm10;daily;indicative;ug/m3;45;0.5;0.35;1.1;normative
+short;pm2.5;daily;indicative;ug/m3;25;0.35;0.6;1.79;normative
+long;no2;annual;fixed;ug/m3;20;0.3;0.98;1.4;normative
+long;o3;seasonal;fixed;ug/m3;60;0.15;0.35;1.7;normative
+long;pm10;annual;fixed;ug/m3;20;0.2;0.6;1.3;normative
+long;pm2.5;annual;fixed;ug/m3;10;0.3;0.8;1.7;normative
+long;no2;annual;indicative;ug/m3;20;0.4;0.98;1.05;normative
+long;o3;seasonal;indicative;ug/m3;60;0.25;0.35;1.02;normative
+long;pm10;annual;indicative;ug/m3;20;0.3;0.6;0.87;normative
+long;pm2.5;annual;indicative;ug/m3;10;0.4;0.8;1.28;normative
+short;no2;daily;fixed;ug/m3;50;0.15;0.8;3.2;informative
+short;no2;daily;indicative;ug/m3;50;0.25;0.8;1.92;informative
+short;so2;daily;fixed;ug/m3;50;0.15;0.75;3.2;informative
+short;so2;daily;indicative;ug/m3;50;0.25;0.75;1.92;informative
+short;so2;hourly;fixed;ug/m3;350;0.15;0.15;3.2;informative
+short;so2;hourly;indicative;ug/m3;350;0.25;0.15;1.92;informative
+short;co;daily;fixed;mg/m3;4;0.15;0.85;3.2;informative
+short;co;daily;indicative;mg/m3;4;0.25;0.85;1.92;informative
+short;co;max daily 8hr mean;fixed;mg/m3;10;0.1;0.55;4.9;informative
+short;co;max daily 8hr mean;indicative;mg/m3;10;0.2;0.55;2.45;informative
+long;so2;annual;fixed;ug/m3;20;0.3;0.96;1.4;informative
+long;so2;annual;indicative;ug/m3;20;0.4;0.96;1.05;informative
+long;benzene;annual;fixed;ug/m3;3.4;0.22;0.55;1.7;informative
+long;benzene;annual;indicative;ug/m3;3.4;0.32;0.55;1.21;informative
+long;lead;annual;fixed;ug/m3;0.5;0.25;0.2;1.7;informative
+long;lead;annual;indicative;ug/m3;0.5;0.35;0.2;;informative
+long;arsenic;annual;fixed;ng/m3;6;0.4;0.05;1.1;informative
+long;arsenic;annual;indicative;ng/m3;6;0.5;0.05;;informative
+long;cadmium;annual;fixed;ng/m3;5;0.4;0.05;1.1;informative
+long;cadmium;annual;indicative;ng/m3;5;0.5;0.05;;informative
+long;nickel;annual;fixed;ng/m3;20;0.4;0.25;1.1;informative
+long;nickel;annual;indicative;ng/m3;20;0.5;0.25;;informative
+long;bap;annual;fixed;ng/m3;1;0.5;0.069;1.1;informative
+long;bap;annual;indicative;ng/m3;1;0.6;0.069;;informative

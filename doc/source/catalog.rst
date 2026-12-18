@@ -140,28 +140,76 @@ displays the distribution of score values.
 FAIRMODE diagrams
 -----------------
 
-The functions
+The FAIRMODE part is now handlded by the DeltaTool Assessment code of JRC (https://code.europa.eu/jrcairqualitymodelling/deltatool-assessment). Evaltools fairmode.py and cen.py only contain functions calling this package (`fmm_assess`).
+Documentation on DeltaTool assessment functions, indicators and graphs can be found at https://code.europa.eu/jrcairqualitymodelling/deltatool-assessment/-/tree/main/fmm_assess/docs?ref_type=heads. 
+The functions in fairmode.py making the link with DelatTool Assessment code for making graphs are:
+:func:`plot_fairmode_summary<evaltools.fairmode.plot_fairmode_summary>`,
 :func:`plot_target_diagram<evaltools.fairmode.plot_target_diagram>`,
-:func:`plot_fairmode_summary<evaltools.fairmode.plot_fairmode_summary>`
-:func:`plot_forecast_target_diagram<evaltools.fairmode.plot_forecast_target_diagram>`
-:func:`plot_forecast_target_diagram<evaltools.fairmode.plot_yearly_fairmode_summary>`
+:func:`plot_scatter_diagram<evaltools.fairmode.plot_scatter_diagram>`,
+:func:`plot_taylor_diagram<evaltools.fairmode.plot_taylor_diagram>`;
+:func:`plot_radar_diagram<evaltools.fairmode.plot_radar_diagram>`;
+:func:`plot_bars_diagram<evaltools.fairmode.plot_bars_diagram>`;
 and
-:func:`plot_forecast_target_diagram<evaltools.fairmode.plot_scatter_diagram>`
-displays five of the Fairmode diagrams: the assessment target plot,
-the summary report, the forecast target plot, the summary report for
-yearly average data and the scatter diagram for yearly average data.
-A description of these diagrams can be found
-on `FAIRMODE website <https://fairmode.jrc.ec.europa.eu/Guidance/Assessment/>`_.
+:func:`plot_dynamic_evaluation<evaltools.fairmode.plot_dynamic_evaluation>`
+display 7 Fairmode diagrams: the assessment summary report, the assesment target plot, the scatter diagram for yearly average data, the taylor diagram, the radar diagram and the bar diagram.
+A description of these diagrams can be found onc latest FAIRMODE guidance FAIRMODE Guidance Document on Modelling Quality Objectives and Benchmarking `FAIRMODE website <https://knowledge-for-policy.ec.europa.eu/sites/default/files/Guidance_MQO_Bench_vs4.1_FINAL_v20260903.pdf>`_, as well as on the .../evaltools_v2.0.3/doc/README_DOCUMENTATION_fairmode_functions.md. 
 
-.. image:: charts/target.png
+Another fonction :func:`plot_station_timeseries<evaltools.fairmode.plot_station_timeseries>` provides hourly observed / modelled series of the station (day and month bounds). More information on ../evaltools_v2.0.3/doc/README_DOCUMENTATION_fairmode_fonctions.md.
 
-.. image:: charts/summary.png
+All these figures are also available in interactive mode (html verison) via function :func:`fmm_plotly<evaltools.fairmode.fmm_plotly>`.
+.. image:: charts/fairmode_summary_report.png
 
-.. image:: charts/forecast_target.png
+.. image:: charts/fairmode_target_plot.png
 
-.. image:: charts/yearly_fairmode_summary.png
+.. image:: charts/fairmode_yearly_scatter_plot.png
 
-.. image:: charts/scatter_diagram.png
+.. image:: charts/fairmode_taylor_plot.png
+
+.. image:: charts/fairmode_radar_plot.png
+
+.. image:: charts/fairmode_bars_plot.png
+
+.. image:: charts/fairmode_dyneval_plot.png
+
+.. image:: charts/fairmode_station_timeseries.png
+
+CEN diagrams
+-----------------
+
+The CEN part is now handlded by the DeltaTool Assessment code of JRC. Evaltools fairmode.py and cen.py only contain functions calling this package (fmm_assess).
+Documentation on DeltaTool assessment functions, indicators and graphs can be found at https://code.europa.eu/jrcairqualitymodelling/deltatool-assessment/-/tree/main/fmm_assess/docs?ref_type=heads. 
+
+This is a pure delegation module: the CEN uses the same functions and package (`fmm_assess` of DeltaTool Assessment of JRC) as fairmode.py, with another uncertainty table.
+`cen.py` exposes the same functions as `fairmode.py` with `definition='cen'`:
+:func:`plot_fairmode_summary<evaltools.fairmode.plot_fairmode_summary>`,
+:func:`plot_target_diagram<evaltools.fairmode.plot_target_diagram>`,
+:func:`plot_scatter_diagram<evaltools.fairmode.plot_scatter_diagram>`,
+:func:`plot_taylor_diagram<evaltools.fairmode.plot_taylor_diagram>`;
+:func:`plot_radar_diagram<evaltools.fairmode.plot_radar_diagram>`;
+:func:`plot_bars_diagram<evaltools.fairmode.plot_bars_diagram>`;
+and
+:func:`plot_dynamic_evaluation<evaltools.fairmode.plot_dynamic_evaluation>`
+display 7 Fairmode/cen diagrams: the assessment summary report, the assesment target plot, the scatter diagram for yearly average data, the taylor diagram, the radar diagram and the bar diagram.
+A description of these diagrams can be found onc latest FAIRMODE guidance FAIRMODE Guidance Document on Modelling Quality Objectives and Benchmarking `FAIRMODE website <https://knowledge-for-policy.ec.europa.eu/sites/default/files/Guidance_MQO_Bench_vs4.1_FINAL_v20260903.pdf>`_, as well as on the .../evaltools_v2.0.3/doc/README_DOCUMENTATION_cen_functions.md. 
+
+Another fonction :func:`plot_station_timeseries<evaltools.fairmode.plot_station_timeseries>` provides **hourly** observed / modelled series of the station (day and month bounds). More information on ../evaltools_v2.0.3/doc/README_DOCUMENTATION_fairmode_fonctions.md.
+
+All these figures are also available in interactive mode (html verison) via function :func:`fmm_plotly<evaltools.fairmode.fmm_plotly>`.
+.. image:: charts/cen_summary_report.png
+
+.. image:: charts/cen_target_plot.png
+
+.. image:: charts/cen_yearly_scatter_plot.png
+
+.. image:: charts/cen_taylor_plot.png
+
+.. image:: charts/cen_radar_plot.png
+
+.. image:: charts/cen_bars_plot.png
+
+.. image:: charts/cen_dyneval_plot.png
+
+.. image:: charts/cen_station_timeseries.png
 
 Scores as a barplot
 -------------------
