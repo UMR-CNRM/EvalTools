@@ -138,3 +138,20 @@ What's new in 2.0.0
 
 What's new in 2.0.1
   - Fix *plotting.plot_dynamic_indicator_summer_winter* when data is insufficient
+
+What's new in 2.0.2
+  - Fix *plotting.plot_bar_scores_conc* -> arg min_nb_val now set to 1 by default for function definition
+  - Fix *plotting.plot_bar_scores_conc* -> bug fix of the number of (obs, sim) couples taken into account (wrong display in graph of bar_score_conc)
+  
+
+What's new in 2.0.2.dev1
+  - Fix *plotting.plot_summary_bar_chart* -> bug fix of rmse and mean bias hidden display (only correlation appeared)
+  - New plotting function: *fairmode.plot_fairmode_forecast_summary*.
+
+What's new in 2.0.3
+  - Remove all the fairmode.py components: formula and graphs
+  - New *fairmode.py* module, calling the JRC DeltaTool_Assessment codes with aaqd (2024) definition
+    Reference documentation: https://code.europa.eu/jrcairqualitymodelling/deltatool-assessment/-/tree/main/fmm_assess/docs?ref_type=heads ou doc/README_DOCUMENTATION_fairmode_functions.md ou fmm_assess/docs
+  - New *cen.py* module, calling the JRC DeltaTool_Assessment codes with CEN definition
+    Reference documentation: https://code.europa.eu/jrcairqualitymodelling/deltatool-assessment/-/tree/main/fmm_assess/docs?ref_type=heads ou doc/README_DOCUMENTATION_cen_functions.md ou fmm_assess/docs
+  - New *measurement_type_fixed_indicative.py* --> for adding measurement type (fixed or indicative) of each mesure on the dump file, for FAIRMODE/CEN score computation

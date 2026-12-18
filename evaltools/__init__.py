@@ -11,12 +11,14 @@ import evaltools.tables
 import evaltools.quarter
 import evaltools.interpolation
 import evaltools.fairmode
+import evaltools.cen
 import evaltools.netcdf
+import evaltools.measurement_type_fixed_indicative
 from evaltools.dataset import *
 from evaltools.evaluator import *
 import evaltools.sqlite
 
-__version__ = '2.0.1'
+__version__ = '2.0.3'
 
 
 class EvaltoolsError(Exception):

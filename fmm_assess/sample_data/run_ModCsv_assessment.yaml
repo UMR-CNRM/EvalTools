@@ -1,0 +1,72 @@
+# Example run configuration for fmm_assess.
+# All paths are resolved relative to this YAML file's parent directory.
+run_id: NO2
+pollutant: NO2          # NO2 | O3 | PM10 | PM25 | SO2 | CO | benzene |
+                        # lead | arsenic | cadmium | nickel | bap
+year: 2021
+
+# Which MQI(s) to compute.
+aggregations:
+  - short
+  - long
+
+# AAQD - see Tech Spec §5.
+uncertainty_def: aaqd        # aaqd 
+measurement_type: fixed     # fixed | indicative   (selects β row)
+
+# -----------------------------------------------------------------------------
+# Optional time-resolution disambiguators (mqor 'time' column).
+# When set, both the uncertainty parameter row AND the aggregation rule
+# follow this exact choice (no defaults, no normative-fallback).
+# When unset, fmm_assess uses the FAIRMODE normative choice for the pollutant
+# (e.g. NO2 short → hourly, PM10 short → daily, O3 short → max daily 8hr mean,
+# O3 long → seasonal, everything else long → annual).
+#
+# Valid values per pollutant (each must match a row in the chosen CSV):
+#
+#   pollutant | term  | valid 'resolution_*' values
+#   ----------|-------|-----------------------------------------------------
+#   NO2       | short | hourly | daily
+#   NO2       | long  | annual
+#   O3        | short | max daily 8hr mean
+#   O3        | long  | seasonal
+#   PM10      | short | daily
+#   PM10      | long  | annual
+#   PM25      | short | daily
+#   PM25      | long  | annual
+#   SO2       | short | hourly | daily
+#   SO2       | long  | annual
+#   CO        | short | daily | max daily 8hr mean
+#   benzene   | long  | annual          (no short-term MQI)
+#   lead      | long  | annual          (no short-term MQI)
+#   arsenic   | long  | annual          (no short-term MQI)
+#   cadmium   | long  | annual          (no short-term MQI)
+#   nickel    | long  | annual          (no short-term MQI)
+#   bap       | long  | annual          (no short-term MQI)
+#
+# Example (uncomment to evaluate the NO2 daily MQI instead of hourly):
+resolution_short: hourly
+resolution_long:  annual
+# -----------------------------------------------------------------------------
+
+# Filters.
+min_data_capture: 0.75      # 75 % rule on the active aggregation
+min_stations: 10            # below this, p90 may be unreliable (warning only)
+include_station_types: [background, traffic, industrial]
+include_area_types:    [urban, suburban, rural]
+
+inputs:
+  startup_ini: ./startup50_FINAL.ini
+  obs_dir:    ./CSV/obs50
+  model_file: ./CSV/mod50_FH0    # NetCDF or directory
+  uncertainty: null         # null = bundled defaults; otherwise a CSV override
+
+outputs:
+  dir: ./out_no2_aaqd_final
+  formats: [png, pdf]
+  dpi: 200
+
+timeseries:
+  stations: [""]              # e.g. ["S001", "S002"]
+  nuts:     []
+  show_obs: true

@@ -9,6 +9,7 @@ dist
 
 .cache/
 .pytest_cache/
+*.Rhistory
 
 # built documentation
 _build

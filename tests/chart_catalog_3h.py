@@ -317,30 +317,6 @@ evt.plotting.plot_data_box(
     output_file="../doc/source/charts/data_box_3h",
 )
 
-print("target")
-with plt.rc_context({'figure.figsize': (11, 5)}):
-    evt.fairmode.plot_target_diagram(
-        objs['ENS'],
-        file_formats=['png'],
-        output_file="../doc/source/charts/target_3h",
-    )
-
-print("forecast target")
-evt.fairmode.plot_forecast_target_diagram(
-    objs['ENS'],
-    file_formats=['png'],
-    output_file="../doc/source/charts/forecast_target_3h",
-)
-
-print("summary")
-evt.fairmode.plot_fairmode_summary(
-    objs['ENS'],
-    availability_ratio=0.75,
-    forecast_day=0,
-    output_file="../doc/source/charts/summary_3h",
-    file_formats=['png'],
-)
-
 print("tables.median_station_scores")
 evt.tables.median_station_scores(
     list(objs.values()), forecast_day=0,

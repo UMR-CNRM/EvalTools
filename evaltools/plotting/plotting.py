@@ -2965,9 +2965,9 @@ def plot_bar_scores_conc(
         total = [tot[j][0] for j in range(len(tot))]
         total = np.round(np.true_divide(total, sum(total))*100, decimals=1)
         total = [str(t)+'%' for t in total]
-        #Fix bug display nbr values display on graph
         #tot = str(sum(tot[:][0]))
-        tot = str(sum(tot[j][0] for j in range(len(tot))))
+        #fix bug display nbr values
+        tot = str(sum(tot[j][0] for j in range(len(tot)))) 
 
     if xtick_labels is None:
         xtick_labels = [
@@ -4251,6 +4251,7 @@ def plot_summary_bar_chart(
 
 plot_bb = plot_summary_bar_chart
 IMPLEMENTED_PLOTS['summary_bar_chart'] = plot_summary_bar_chart
+
 
 def plot_exceedances_scores(
         objects, threshold, score_list=None, forecast_day=0, title="",

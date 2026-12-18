@@ -1,0 +1,41 @@
+term;pollutant;time;type;rv_unit;rv;u_rv;u_phi;b
+short;no2;hourly;fixed;ug/m3;200;0.15;3;3.2
+short;no2;hourly;indicative;ug/m3;200;0.25;3;1.92
+short;no2;daily;fixed;ug/m3;50;0.15;3;3.2
+short;no2;daily;indicative;ug/m3;50;0.25;3;1.92
+long;no2;annual;fixed;ug/m3;20;0.3;6.0;1.4
+long;no2;annual;indicative;ug/m3;20;0.4;8.0;1.05
+short;o3;max daily 8hr mean;fixed;ug/m3;120;0.15;10;2.2
+short;o3;max daily 8hr mean;indicative;ug/m3;120;0.25;10;1.32
+long;o3;seasonal;fixed;ug/m3;60;0.15;9.0;1.7
+long;o3;seasonal;indicative;ug/m3;60;0.25;15.0;1.02
+short;pm10;daily;fixed;ug/m3;45;0.25;4;2.2
+short;pm10;daily;indicative;ug/m3;45;0.5;4;1.1
+long;pm10;annual;fixed;ug/m3;20;0.2;4.0;1.3
+long;pm10;annual;indicative;ug/m3;20;0.3;6.0;0.87
+short;pm2.5;daily;fixed;ug/m3;25;0.25;3;2.5
+short;pm2.5;daily;indicative;ug/m3;25;0.35;3;1.79
+long;pm2.5;annual;fixed;ug/m3;10;0.3;3.0;1.7
+long;pm2.5;annual;indicative;ug/m3;10;0.4;4.0;1.28
+short;so2;hourly;fixed;ug/m3;350;0.15;5;3.2
+short;so2;hourly;indicative;ug/m3;350;0.25;5;1.92
+short;so2;daily;fixed;ug/m3;50;0.15;5;3.2
+short;so2;daily;indicative;ug/m3;50;0.25;5;1.92
+long;so2;annual;fixed;ug/m3;20;0.3;6.0;1.4
+long;so2;annual;indicative;ug/m3;20;0.4;8.0;1.05
+short;co;daily;fixed;mg/m3;4;0.15;0.5;3.2
+short;co;daily;indicative;mg/m3;4;0.25;0.5;1.92
+short;co;max daily 8hr mean;fixed;mg/m3;10;0.1;0.5;4.9
+short;co;max daily 8hr mean;indicative;mg/m3;10;0.2;0.5;2.45
+long;benzene;annual;fixed;ug/m3;3.4;0.25;0.85;1.7
+long;benzene;annual;indicative;ug/m3;3.4;0.35;1.19;1.21
+long;lead;annual;fixed;ug/m3;0.5;0.25;0.125;1.7
+long;lead;annual;indicative;ug/m3;0.5;0.35;0.175;
+long;arsenic;annual;fixed;ng/m3;6;0.4;2.4;1.1
+long;arsenic;annual;indicative;ng/m3;6;0.5;3.0;
+long;cadmium;annual;fixed;ng/m3;5;0.4;2.0;1.1
+long;cadmium;annual;indicative;ng/m3;5;0.5;2.5;
+long;nickel;annual;fixed;ng/m3;20;0.4;8.0;1.1
+long;nickel;annual;indicative;ng/m3;20;0.5;10.0;
+long;bap;annual;fixed;ng/m3;1;0.5;0.5;1.1
+long;bap;annual;indicative;ng/m3;1;0.6;0.6;
